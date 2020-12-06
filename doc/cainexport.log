@@ -1,0 +1,377 @@
+Source directories: ndir=3
+module/ main/ unix/ 
+Source files: nfile=330
+aamain.f acosh.f addone.f addtstp.f allocmem.f altrue.f anome.f apsoff.f arrayind.f arraystr.f asinh.f atanh.f bballoc.f bbbin.f bbcoul.f bbctab.f bbdphi.f bbellp.f bbfker.f bbfld.f bbfpsn.f bbharm.f bbkck.f bbkck0.f bbkick.f bbkick0.f bbkkmm.f bbmesh.f bbout.f bbphi.f bbqmom.f bbxpnd.f beamalloc.f besjdj.f besk.f binrng.f bk13.f bk23.f bki13.f bki53.f blalloc.f blgeom.f blkrec.f blkrhs.f blkrhs0.f bloptics.f bltrack.f bmclr.f bmfile.f bmfile2.f bmfile2c.f bmfunc.f bmini.f bmst.f bmstat.f bmstgn.f bmteq.f catcod.f checknest.f chkmagname.f clear8.f clock1.f cmdblk.f cohpar.f cohpgn.f copybm.f cprnd1.f cprnd2.f cprsbm.f cputim.f dbesjy.f defbl.f defmag.f deint.f dellos.f derfc.f dgamma.f dgausc.f dgausn.f distdbg.f dlumcal.f donut.f drandu.f drfext.f drift0.f drift1.f driftx.f endpsh.f enhfbw.f enhfcp.f ermsg1.f eval.f eval0.f evarrget.f evarrset.f evchkvar.f evcmpl.f evcmpl0.f evdefarr.f evdeff.f evdefp.f evendb.f evendbc.f evfchk.f evfin.f evfree.f evfun.f evinit.f evinq.f evlhs.f evload.f evpchk.f evprarray.f evrdnm.f evredc.f evredcc.f evufn.f evufnbl.f evufnbs.f evufnchar.f evufnlaser.f evufnlum.f evufnmath.f evufntst.f exflrz.f exfspn.f exlogc.f expandbl.f expdis.f extfev.f extfld.f findch.f flchset.f flot1.f fmaxbn.f fmtcheck.f fndch2.f fndend.f ftreb.f fvlin1.f fvline.f getmagid.f getnp.f harmonic.f hist.f icbwgn.f iccmpt.f idrel.f ifarray.f ifcmd.f ifflag.f iffun.f iflrkn.f ifname.f ifpar.f ifreli.f ifufn.f initlz.f j0ton.f jobdat.f kinematics.f lboost.f lchcod.f lnbwgn.f lncpgn.f lorntz.f lsrcoord.f lsrflush.f lsrgeo.f lsrlrz.f lsrphoton.f lsrqed.f lsrrdfl.f lsrtab.f lsrwarn.f lumalloc.f lumbfl.f lumcal.f lumcal0.f lumini.f lumplt.f lumplt0.f lumplt1.f lumprt.f magset.f matchfun.f matching.f matchset.f matmul.f matvec.f nextmag.f nlbwfn.f nlbwfn0.f nlbwgn.f nlbwgn0.f nlbwpe.f nlbwst.f nlbwst0.f nlbwstp.f nlcpfn.f nlcpfn0.f nlcpgn.f nlcpgn0.f nlcplfun.f nlcplgn.f nlcplpwn.f nlcplst4.f nlcpst.f nlcpst0.f nllsr0.f npcount.f nxtblk.f nxtpos.f openfl.f openlogo.f opticsint.f orthvc.f paroff.f plbbfl.f plblgeom.f plblopt.f plfunc.f plhist.f plscat.f pltlaser.f pltstp.f polarization.f ppint.f ppint2.f prblgeom.f prblmag.f prcmd.f precho.f prmaglist.f prvpos.f push.f pweight.f randcain.f ranini.f rdall.f rdalloc.f rdarray.f rdbbfl.f rdbeam.f rdblopt.f rdbmln.f rdcfqd.f rdclr.f rdcycext.f rddo.f rddrft.f rdeddo.f rdedif.f rdelse.f rdelseif.f rdendp.f rdendtr.f rdextf.f rdfile.f rdflag.f rdhead.f rdif.f rdlasr.f rdlqed.f rdlrnz.f rdlum.f rdmagnet.f rdmatch.f rdplot.f rdppi.f rdpush.f rdrest.f rdset.f rdstor.f rdtrans.f rdttl.f rdwrdo.f rdwrit.f restolum.f rndfr2.f rngktt.f rotmat.f scalarp4.f scat.f set00.f setcnst.f setvar.f setvar2.f simeq.f slveqm.f smesh1.f spcoff.f sqp.f startbl.f stopcain.f storelum.f tdcnt1.f tdhead.f tmatrix.f tolower.f toupper.f trace.f transport.f trapz2.f tstpst.f typttl.f unit8.f vphbfl.f vphgen.f vphoton.f wcohp.f wrbeam.f wrfmtfc.f zfft.f zfft2.f zffta.f zfftb.f module/arraymod.f module/bbcom.f module/bbpkcm.f module/beamcm.f module/beamln.f module/evlmod.f module/flchtyp.f module/lasrdata.f module/lumcom.f module/matchmod.f module/nlcplptab.f unix/closefiles.f unix/deffiles.f 
+ Modules   nmod=11
+  0 ARRAYMOD defined in module/arraymod.f
+  1 BBCOM defined in module/bbcom.f
+  2 BBPKCM defined in module/bbpkcm.f
+  3 BEAMCM defined in module/beamcm.f
+  4 BEAMLN defined in module/beamln.f
+  5 EVLMOD defined in module/evlmod.f
+  6 FLCHTYP defined in module/flchtyp.f
+  7 LASRDATA defined in module/lasrdata.f
+  8 LUMCOM defined in module/lumcom.f
+  9 MATCHMOD defined in module/matchmod.f
+ 10 NLCPLPTAB defined in module/nlcplptab.f
+ Include files   ninc=37
+  0 include/alloccm.h
+  1 include/blexpand.h
+  2 include/bmfmt.h
+  3 include/cfqedcm.h
+  4 include/chspcm.h
+  5 include/cmdnam.h
+  6 include/cnstcm.h
+  7 include/ctrlcm.h
+  8 include/ctrlcm2.h
+  9 include/ctrlcm3.h
+ 10 include/donutpar.h
+ 11 include/evalcm.h
+ 12 include/evalcm2.h
+ 13 include/evchcod.h
+ 14 include/evchkm.h
+ 15 include/evcnst.h
+ 16 include/evparc.h
+ 17 include/evtypcod.h
+ 18 include/extfcm.h
+ 19 include/funlis.h
+ 20 include/headcm.h
+ 21 include/lasrcm.h
+ 22 include/lumcom2.h
+ 23 include/nameleng.h
+ 24 include/nestcm.h
+ 25 include/nlbwcm.h
+ 26 include/nlcpcm.h
+ 27 include/nllsrcm.h
+ 28 include/OLDnlcpcm.h
+ 29 include/pushcm.h
+ 30 include/randcm.h
+ 31 include/readcm.h
+ 32 include/stdstor.h
+ 33 include/topdraw.h
+ 34 include/transpcm.h
+ 35 include/tstpcm.h
+ 36 include/ufncm.h
+Dependence on include files. ([ ]: module)
+  0  module/arraymod.f     
+  1  module/bbcom.f        
+  2  module/bbpkcm.f       
+  3  module/beamcm.f       
+  4  module/beamln.f        [6]
+  5  module/evlmod.f        [6]
+  6  module/flchtyp.f      
+  7  module/lasrdata.f     
+  8  module/lumcom.f       
+  9  module/matchmod.f      [6]
+ 10  module/nlcplptab.f    
+ 11  aamain.f                 0   5   7  24  21 [3] [1] [7]
+ 12  acosh.f               
+ 13  addone.f                 7 [3]
+ 14  addtstp.f                7  31  24  29  35   6 [6] [3]
+ 15  allocmem.f               0   7 [10]
+ 16  altrue.f              
+ 17  anome.f               
+ 18  apsoff.f              
+ 19  arrayind.f            
+ 20  arraystr.f            
+ 21  asinh.f               
+ 22  atanh.f               
+ 23  bballoc.f              [1] [2]
+ 24  bbbin.f                [3] [1]
+ 25  bbcoul.f              
+ 26  bbctab.f              
+ 27  bbdphi.f               [2]
+ 28  bbellp.f              
+ 29  bbfker.f               [2]
+ 30  bbfld.f                  7 [3] [1]
+ 31  bbfpsn.f               [2]
+ 32  bbharm.f              
+ 33  bbkck.f                [2]
+ 34  bbkck0.f              
+ 35  bbkick.f                 7   3   6 [3] [1]
+ 36  bbkick0.f                6
+ 37  bbkkmm.f              
+ 38  bbmesh.f               [3] [1]
+ 39  bbout.f               
+ 40  bbphi.f                  7 [2]
+ 41  bbqmom.f               [2]
+ 42  bbxpnd.f               [2]
+ 43  beamalloc.f              7 [3]
+ 44  besjdj.f                 7
+ 45  besk.f                   7
+ 46  binrng.f              
+ 47  bk13.f                   7
+ 48  bk23.f                   7
+ 49  bki13.f                  7
+ 50  bki53.f                  7
+ 51  blalloc.f              [4]
+ 52  blgeom.f              
+ 53  blkrec.f              
+ 54  blkrhs.f                 7 [6] [0]
+ 55  blkrhs0.f                7  13
+ 56  bloptics.f               7 [4]
+ 57  bltrack.f             
+ 58  bmclr.f                  7 [3] [6]
+ 59  bmfile.f                 2   7
+ 60  bmfile2.f                7   4  13  23  16   6 [6] [0]
+ 61  bmfile2c.f               7   4  13  23  16   6 [6] [0]
+ 62  bmfunc.f               [6] [3] [0]
+ 63  bmini.f                 24  29   6   7 [3]
+ 64  bmst.f                   7   3   6 [3]
+ 65  bmstat.f               [3]
+ 66  bmstgn.f              
+ 67  bmteq.f               
+ 68  catcod.f              
+ 69  checknest.f              5  24   7
+ 70  chkmagname.f          
+ 71  clear8.f              
+ 72  clock1.f              
+ 73  cmdblk.f                 7
+ 74  cohpar.f                 7   3 [3]
+ 75  cohpgn.f              
+ 76  copybm.f               [3]
+ 77  cprnd1.f              
+ 78  cprnd2.f              
+ 79  cprsbm.f                 7 [3]
+ 80  cputim.f                 7
+ 81  dbesjy.f                 7
+ 82  defbl.f                  7 [4]
+ 83  defmag.f                 7 [6] [4]
+ 84  deint.f               
+ 85  dellos.f               [3]
+ 86  derfc.f               
+ 87  dgamma.f                 7
+ 88  dgausc.f              
+ 89  dgausn.f              
+ 90  distdbg.f             
+ 91  dlumcal.f             
+ 92  donut.f                 21  10 [7]
+ 93  drandu.f              
+ 94  drfext.f              
+ 95  drift0.f               [3]
+ 96  drift1.f                18   6 [3]
+ 97  driftx.f                 7  18 [3]
+ 98  endpsh.f                 7  18  35  21  22   3 [3] [1] [8] [7]
+ 99  enhfbw.f                 7  21 [6] [0] [7]
+100  enhfcp.f                 7  21 [6] [7]
+101  ermsg1.f              
+102  eval.f                  23  16  36  14  11 [6]
+103  eval0.f                 23  16  19  36  14  17  13 [6] [0]
+104  evarrget.f             [6] [0]
+105  evarrset.f             [0]
+106  evchkvar.f              23  16  36  14  11  17 [6] [0]
+107  evcmpl.f                23  16  36  14  11   7   9 [6] [5] [0]
+108  evcmpl0.f               23  16  19  36  14  17  13 [6] [0]
+109  evdefarr.f              23  16  36  19  17  13   9 [0]
+110  evdeff.f                23  16  36  19  13 [0]
+111  evdefp.f                23  16  36  19  13 [0]
+112  evendb.f                17 [6]
+113  evendbc.f               17
+114  evfchk.f                23  16  36  14
+115  evfin.f                [6] [0] [5]
+116  evfree.f               [6] [5] [0]
+117  evfun.f                [6]
+118  evinit.f                23  16  36  19   4  11  12  15 [6] [0] [5]
+119  evinq.f                 23  16
+120  evlhs.f                 17  13 [6]
+121  evload.f                23  16   7  36 [6] [5] [0]
+122  evpchk.f                23  16  36  14
+123  evprarray.f            [0]
+124  evrdnm.f                13
+125  evredc.f               [6] [0]
+126  evredcc.f             
+127  evufn.f                  9   7 [6]
+128  evufnbl.f               34 [6] [4] [9]
+129  evufnbs.f              [6]
+130  evufnchar.f              9 [6]
+131  evufnlaser.f            21 [6] [7]
+132  evufnlum.f              22 [6] [8]
+133  evufnmath.f            [6]
+134  evufntst.f             [6] [3]
+135  exflrz.f                18
+136  exfspn.f              
+137  exlogc.f                 7 [6]
+138  expandbl.f               7 [4]
+139  expdis.f              
+140  extfev.f              
+141  extfld.f                18   6 [3]
+142  findch.f              
+143  flchset.f              [6] [0]
+144  flot1.f               
+145  fmaxbn.f              
+146  fmtcheck.f            
+147  fndch2.f              
+148  fndend.f                 5  24   7
+149  ftreb.f               
+150  fvlin1.f              
+151  fvline.f              
+152  getmagid.f             [4]
+153  getnp.f                [3]
+154  harmonic.f             [10]
+155  hist.f                  33
+156  icbwgn.f              
+157  iccmpt.f                 6
+158  idrel.f               
+159  ifarray.f              [0]
+160  ifcmd.f               
+161  ifflag.f                 7   8
+162  iffun.f                 23  19
+163  iflrkn.f               [3]
+164  ifname.f                23  16  36  14  17 [0]
+165  ifpar.f                 23  16
+166  ifreli.f              
+167  ifufn.f                 23  36
+168  initlz.f                 7   8   9   5  35  21   3  18  20  31  34 [6] [3] [1] [8] [9] [7]
+169  j0ton.f                  7
+170  jobdat.f              
+171  kinematics.f          
+172  lboost.f              
+173  lchcod.f                 4  13
+174  lnbwgn.f                 7
+175  lncpgn.f                 7
+176  lorntz.f                 7   6 [3]
+177  lsrcoord.f              21 [7]
+178  lsrflush.f               7   6
+179  lsrgeo.f                21 [7]
+180  lsrlrz.f                21 [7]
+181  lsrphoton.f             21 [7]
+182  lsrqed.f                21   7   6 [3] [7]
+183  lsrrdfl.f               21 [7]
+184  lsrtab.f                21 [7]
+185  lsrwarn.f               21  27   7 [7]
+186  lumalloc.f             [8]
+187  lumbfl.f                22   7 [3] [8]
+188  lumcal.f                22 [8]
+189  lumcal0.f             
+190  lumini.f                22 [8]
+191  lumplt.f                 7  22 [8]
+192  lumplt0.f               33
+193  lumplt1.f                9   7 [6]
+194  lumprt.f                 7  22 [8]
+195  magset.f               [6] [4] [0] [9]
+196  matchfun.f              23  16   7 [6] [0] [9]
+197  matching.f              23  16 [6] [0] [9] [4]
+198  matchset.f               7 [6] [4] [0] [9]
+199  matmul.f                 7
+200  matvec.f                 7
+201  nextmag.f                7   1 [4]
+202  nlbwfn.f                27  25   7
+203  nlbwfn0.f             
+204  nlbwgn.f                27  25   7
+205  nlbwgn0.f                7
+206  nlbwpe.f              
+207  nlbwst.f                27  25   7
+208  nlbwst0.f             
+209  nlbwstp.f               27  25  33
+210  nlcpfn.f                27  26   7
+211  nlcpfn0.f             
+212  nlcpgn.f                27  26   7
+213  nlcpgn0.f                7
+214  nlcplfun.f            
+215  nlcplgn.f               26 [10]
+216  nlcplpwn.f             [10]
+217  nlcplst4.f              26 [10]
+218  nlcpst.f                27  26   7
+219  nlcpst0.f             
+220  nllsr0.f                27
+221  npcount.f              [6] [3]
+222  nxtblk.f                 7
+223  nxtpos.f              
+224  openfl.f                 7
+225  openlogo.f              20   7
+226  opticsint.f              7 [4]
+227  orthvc.f              
+228  paroff.f              
+229  plbbfl.f                 7   6  33 [3] [1]
+230  plblgeom.f               7 [4]
+231  plblopt.f                7 [4]
+232  plfunc.f               [6]
+233  plhist.f               [6]
+234  plscat.f               [6] [3]
+235  pltlaser.f               7  21  33 [7]
+236  pltstp.f                35  33 [6] [3]
+237  polarization.f         [10]
+238  ppint.f                  7 [3] [8]
+239  ppint2.f              
+240  prblgeom.f               7 [4]
+241  prblmag.f              [4]
+242  prcmd.f                  7
+243  precho.f                 7
+244  prmaglist.f            [4]
+245  prvpos.f              
+246  push.f                   7  29  22   3  21 [6] [3] [1] [8] [7]
+247  pweight.f              [3]
+248  randcain.f            
+249  ranini.f              
+250  rdall.f                  7   5
+251  rdalloc.f                0   7  31 [6]
+252  rdarray.f                7  31  23 [6]
+253  rdbbfl.f                 7  31 [6] [1]
+254  rdbeam.f                 7  31  24  29  35   6 [6] [3] [0]
+255  rdblopt.f                7  31  24 [6] [3]
+256  rdbmln.f                 7  31 [4]
+257  rdcfqd.f                 7  31   3 [6]
+258  rdclr.f                  7  31   3  21  18  22 [6] [1] [8] [7]
+259  rdcycext.f               5  24   7
+260  rddo.f                   5   7  31  24  29  23  16 [6] [0]
+261  rddrft.f                 7  31 [6]
+262  rdeddo.f                24   7
+263  rdedif.f                24   7
+264  rdelse.f                 5  24   7
+265  rdelseif.f               5   7  31  24  29 [6]
+266  rdendp.f                 7  24  29
+267  rdendtr.f                7  24  29 [3]
+268  rdextf.f                 7  31  18 [6]
+269  rdfile.f                 7  31 [6] [0]
+270  rdflag.f                 7   8  31 [6]
+271  rdhead.f                 7  31  20 [6] [0]
+272  rdif.f                   5   7  31  24  29 [6]
+273  rdlasr.f                 7   6  31  21 [6] [0] [7]
+274  rdlqed.f                 7  31  21 [6] [7]
+275  rdlrnz.f                 7  31  18  21 [6] [7]
+276  rdlum.f                  7  31  22 [6] [8]
+277  rdmagnet.f               7  31 [6] [4]
+278  rdmatch.f                7  31  23  16 [6] [4] [0] [9]
+279  rdplot.f                 7  31  33  21 [6] [0] [1] [7]
+280  rdppi.f                  7  31   6 [6] [8]
+281  rdpush.f                 7  31  24 [6]
+282  rdrest.f                 7  31  22  32 [6] [0] [8]
+283  rdset.f                  7  31 [6] [0]
+284  rdstor.f                 7  31  22  32 [6] [0] [8]
+285  rdtrans.f                7   6  31  24 [6] [3]
+286  rdttl.f               
+287  rdwrdo.f                24 [6] [0]
+288  rdwrit.f                 7  31 [6] [0]
+289  restolum.f              22 [8]
+290  rndfr2.f              
+291  rngktt.f              
+292  rotmat.f              
+293  scalarp4.f            
+294  scat.f                  33
+295  set00.f                  7   8   9
+296  setcnst.f                6   9 [8]
+297  setvar.f                 9 [3]
+298  setvar2.f                9
+299  simeq.f                  7
+300  slveqm.f                 7   3   6 [3] [1]
+301  smesh1.f               [3]
+302  spcoff.f              
+303  sqp.f                 
+304  startbl.f                7   1 [4]
+305  stopcain.f            
+306  storelum.f              20  22 [8]
+307  tdcnt1.f                33
+308  tdhead.f                20
+309  tmatrix.f                7
+310  tolower.f             
+311  toupper.f             
+312  trace.f                  7
+313  transport.f              7  34 [4]
+314  trapz2.f              
+315  tstpst.f                35 [3]
+316  typttl.f              
+317  unit8.f               
+318  vphbfl.f                 6  33   7 [3] [8]
+319  vphgen.f                 7
+320  vphoton.f                6
+321  
