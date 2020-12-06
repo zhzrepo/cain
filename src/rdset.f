@@ -81,7 +81,8 @@ C           right-hand-side
 	  ELSE
 	    IF(NIND.EQ.0) THEN
 	      IF(KK.EQ.0) THEN
-	        CALL EVDEFARR(NAM(1:NCNAM),2,0,2,IDUMMY,0D0,IDARR,IRTN,ERR)
+	        CALL EVDEFARR(NAM(1:NCNAM),2,0,2,IDUMMY,0D0,IDARR,IRTN,
+     %            ERR)
 	        IF(ERR.NE.' ') GOTO 920
 	      ENDIF
 C       must asign string

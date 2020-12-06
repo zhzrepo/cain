@@ -65,7 +65,7 @@ C     200  Others. (ERRMSG)
 	    RETURN
 	  ENDIF
 	  IF(NV.EQ.1) THEN
-	    WRITE(TEXT,'(I)') NINT(X(1)%X)
+	    WRITE(TEXT,'(I10)') NINT(X(1)%X)
 	    CALL SPCOFF(TEXT,3,NC)
 	  ELSE
 	    CALL FMTCHECK(GSTRX(X(2)%C(1):X(2)%C(2)),IRTN1)

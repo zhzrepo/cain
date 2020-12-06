@@ -283,7 +283,8 @@ C-------------------------------------
       IF(I.GT.NC) GOTO 928
       XX(IARG(L),L)=X0
       L=L-1
-	IF(TYP(L).EQ.E_UNARY.OR.TYP(L).EQ.E_USERF.OR.TYP(L).EQ.E_ARRAY) THEN
+	IF(TYP(L).EQ.E_UNARY.OR.TYP(L).EQ.E_USERF.OR.TYP(L).EQ.E_ARRAY)
+     %      THEN
         IF(TYP(L).EQ.E_UNARY) THEN
 	    IF(NARG(L).LT.1000.AND.IARG(L+1).NE.NARG(L)) THEN
 	      GOTO 934
