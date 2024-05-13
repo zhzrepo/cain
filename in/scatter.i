@@ -10,9 +10,9 @@
    betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
    laserwl=0.8*micron, pulseE=1.5, 
    sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
-   sigt=1D-12*Cvel, !laser pulse length
+   sigt=10D-12*Cvel, !laser pulse length
    ntcut=5.0, 
-   powerd=0.239D21, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
+   powerd=0.239D20, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
    xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
    eta=omegal*ee/Emass^2, lambda=4*eta, 
    angle=00*Deg,dex=00.000*micron,dey=00.000*micron,
@@ -26,7 +26,7 @@
  LASER LEFT, WAVEL=laserwl, POWERD=powerd,
       TXYS=(-dcp+delay,dx,dy,-dcp),
       E3=(0,-Sin(angle),-Cos(angle)), E1=(1,0,0), 
-      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,0,1),
+      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,1,0),
       TDL=(1,1) ;
  LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda ;      
  SET MsgLevel=0;  FLAG OFF ECHO;
