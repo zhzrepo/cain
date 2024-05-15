@@ -26,7 +26,7 @@
  LASER LEFT, WAVEL=laserwl, POWERD=powerd,
       TXYS=(-dcp+delay,dx,dy,-dcp),
       E3=(0,-Sin(angle),-Cos(angle)), E1=(1,0,0), 
-      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,1,0),
+      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,0,1),
       TDL=(1,1) ;
  LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda ;      
  SET MsgLevel=0;  FLAG OFF ECHO;
