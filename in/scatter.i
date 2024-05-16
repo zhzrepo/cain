@@ -4,14 +4,14 @@
    mm=1D-3, micron=1D-6, nm=1D-9, mu0=4*Pi*1D-7,
    an=1.25D9, ee=300D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.001, necut=5.0,   
    sigz=10.00D-12*Cvel, !electron pulse lenth
-   nzcut=5.0, 
+   nzcut=10.0, 
    sigmax=20.000*micron, sigmay=20.000*micron, nxcut=5.0, nycut=5.0,
    emitx=(0.6D-6)/(beta*gamma), emity=(0.6D-6)/(beta*gamma),
    betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
    laserwl=0.8*micron, pulseE=1.5, 
    sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
    sigt=10D-12*Cvel, !laser pulse length
-   ntcut=5.0, 
+   ntcut=10.0, 
    powerd=0.239D20, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
    xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
    eta=omegal*ee/Emass^2, lambda=4*eta, 
