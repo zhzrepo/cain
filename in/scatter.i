@@ -1,21 +1,21 @@
  HEADER  'Back Scattering X-ray Source';
- ALLOCATE MP=20000000;
- SET  Rand=335, photon=1, electron=2, positron=3, n=1D7,
+ ALLOCATE MP=200000000;
+ SET  Rand=335, photon=1, electron=2, positron=3, n=1D6,
    mm=1D-3, micron=1D-6, nm=1D-9, mu0=4*Pi*1D-7,
-   an=1.25D9, ee=300D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.001, necut=5.0,   
-   sigz=10.00D-12*Cvel, !electron pulse lenth
-   nzcut=10.0, 
-   sigmax=20.000*micron, sigmay=20.000*micron, nxcut=5.0, nycut=5.0,
-   emitx=(0.6D-6)/(beta*gamma), emity=(0.6D-6)/(beta*gamma),
+   an=1.25D9, ee=47D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.003, necut=5.0,   
+   sigz=4.25D-12*Cvel, !electron pulse lenth
+   nzcut=5.0, 
+   sigmax=30.000*micron, sigmay=30.000*micron, nxcut=5.0, nycut=5.0,
+   emitx=(1.5D-6)/(beta*gamma), emity=(1.5D-6)/(beta*gamma),
    betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
    laserwl=800*nm, pulseE=1.5, 
    sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
-   sigt=10D-12*Cvel, !laser pulse length
-   ntcut=10.0, 
-   powerd=0.239D20, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
+   sigt=0.1D-12*Cvel, !laser pulse length
+   ntcut=5.0, 
+   powerd=0.23855D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
    xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
    eta=omegal*ee/Emass^2, lambda=4*eta, 
-   angle=90*Deg,dex=00.000*micron,dey=00.000*micron,
+   angle=0*Deg,dex=00.000*micron,dey=00.000*micron,
    delay=00.000D-12*Cvel, deviation=0*micron,
    dx=00.000*micron,dy =00.000*micron, dcp=0;  ! dcp=CP-to-IP distance
  SET MsgLevel=1;
@@ -32,7 +32,7 @@
  SET MsgLevel=0;  FLAG OFF ECHO;
  SET  it=0;
  PRINT CPUTIME;
- PUSH  Time=(-(ntcut*sigt+nzcut*sigz)/2-dcp+delay/2,(ntcut*sigt+nzcut*sigz)/2-dcp+delay/2,500);
+ PUSH  Time=(-(ntcut*sigt+nzcut*sigz)/2-dcp+delay/2,(ntcut*sigt+nzcut*sigz)/2-dcp+delay/2,10000);
       IF Mod(it,100)=0;
         PRINT Time;
       ENDIF;
