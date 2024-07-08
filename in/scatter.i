@@ -10,9 +10,9 @@
    betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
    laserwl=800*nm, pulseE=1.5, 
    sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
-   sigt=1D-12*Cvel, !laser pulse length
+   sigt=0.1D-12*Cvel, !laser pulse length
    ntcut=5.0, 
-   powerd=0.23855D21, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
+   powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
    xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
    eta=omegal*ee/Emass^2, lambda=4*eta, 
    angle=0*Deg,dex=00.000*micron,dey=00.000*micron,
