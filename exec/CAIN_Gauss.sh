@@ -6,9 +6,9 @@ generate_random_odd() {
 }
 
 # Get the number of samples from the user
-read -p "Enter the number of samples: " num_samples
+num_samples=$1
 # Get the number of macroparticles from the user
-read -p "Enter the number of macroparticles (M): " M
+M=$2
 
 # Calculate n
 n=$(echo "$M / $num_samples" | bc -l)
