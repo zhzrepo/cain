@@ -62,7 +62,7 @@ SET  Rand=${rand}, photon=1, electron=2, positron=3, n=${n},  ! Set n to M/num_s
   powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
   xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
   eta=omegal*ee/Emass^2, lambda=4*eta, 
-  angle=45*Deg,dex=00.000*micron,dey=00.000*micron,
+  angle=180*Deg,dex=00.000*micron,dey=00.000*micron,
   delay=00.000D-12*Cvel, deviation=0*micron,
   dx=00.000*micron,dy =00.000*micron, dcp=0;  ! dcp=CP-to-IP distance
 SET MsgLevel=1;
