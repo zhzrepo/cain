@@ -64,7 +64,7 @@ SET  Rand=${rand}, photon=1, electron=2, positron=3, n=${n},  ! Set n to M/num_s
   powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
   xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
   eta=omegal*ee/Emass^2, lambda=4*eta, 
-  angle=0*Deg,dex=00.000*micron,dey=00.000*micron,
+  angle=180*Deg,dex=00.000*micron,dey=00.000*micron,
   delay=00.000D-12*Cvel, deviation=0*micron,
   dx=00.000*micron,dy =00.000*micron, dcp=0;  ! dcp=CP-to-IP distance
 SET MsgLevel=1;
@@ -74,7 +74,7 @@ BEAM  RIGHT, KIND=electron, NP=n, AN=an, E0=ee,
   BETA=(betax,betay), EMIT=(emitx,emity), SIGT=sigz, SIGE=sigmaE, SPIN=(0,0,0) ;
 LASER LEFT, WAVEL=laserwl, POWERD=powerd,
      TXYS=(-dcp+delay,dx,dy,-dcp),
-     E3=(0,-Sin(angle),-Cos(angle)), E1=(1,0,0), 
+     E3=(Sin(angle), 0, Cos(angle)), E1=(Cos(angle), 0, -Sin(angle)), 
      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,0,1),
      TDL=(1,1) ;
 LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda ;      
