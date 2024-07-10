@@ -5,9 +5,17 @@ generate_random_odd() {
     echo $(( RANDOM | 1 ))
 }
 
-# Get the number of samples from the user
+# Function to generate Gaussian random numbers using Box-Muller transform
+generate_gaussian() {
+    u1=$(awk -v seed="$RANDOM" 'BEGIN{srand(seed); print rand()}')
+    u2=$(awk -v seed="$RANDOM" 'BEGIN{srand(seed); print rand()}')
+    z0=$(awk -v u1="$u1" -v u2="$u2" 'BEGIN{print sqrt(-2 * log(u1)) * cos(2 * atan2(0, -1) * u2)}')
+    echo $z0
+}
+
+# Get the number of samples from the arguments
 num_samples=$1
-# Get the number of macroparticles from the user
+# Get the number of macroparticles from the arguments
 M=$2
 
 # Calculate n
@@ -17,20 +25,14 @@ n=$(echo "$M / $num_samples" | bc -l)
 mean=800   # Mean (800 nm)
 stddev=$(echo "$mean * 0.02" | bc) # Standard deviation (2% of mean)
 
-# Generate Gaussian distribution data using Python
-gaussian_data=$(python3 - <<EOF
-import numpy as np
-mean = $mean
-stddev = $stddev
-num_samples = $num_samples
-data = np.random.normal(mean, stddev, num_samples)
-for value in data:
-    print(value)
-EOF
-)
-
-# Convert the generated data into an array
-gaussian_wavelengths=($gaussian_data)
+# Generate Gaussian distribution data
+gaussian_wavelengths=()
+for (( i=0; i<num_samples; i++ ))
+do
+    gauss=$(generate_gaussian)
+    wavelength=$(awk -v mean="$mean" -v stddev="$stddev" -v gauss="$gauss" 'BEGIN{print mean + stddev * gauss}')
+    gaussian_wavelengths+=($wavelength)
+done
 
 # Start timer
 start_time=$(date +%s)
@@ -62,7 +64,7 @@ SET  Rand=${rand}, photon=1, electron=2, positron=3, n=${n},  ! Set n to M/num_s
   powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
   xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
   eta=omegal*ee/Emass^2, lambda=4*eta, 
-  angle=180*Deg,dex=00.000*micron,dey=00.000*micron,
+  angle=0*Deg,dex=00.000*micron,dey=00.000*micron,
   delay=00.000D-12*Cvel, deviation=0*micron,
   dx=00.000*micron,dy =00.000*micron, dcp=0;  ! dcp=CP-to-IP distance
 SET MsgLevel=1;
@@ -72,7 +74,7 @@ BEAM  RIGHT, KIND=electron, NP=n, AN=an, E0=ee,
   BETA=(betax,betay), EMIT=(emitx,emity), SIGT=sigz, SIGE=sigmaE, SPIN=(0,0,0) ;
 LASER LEFT, WAVEL=laserwl, POWERD=powerd,
      TXYS=(-dcp+delay,dx,dy,-dcp),
-     E3=(Sin(angle), 0, Cos(angle)), E1=(Cos(angle),0,-Sin(angle)), 
+     E3=(0,-Sin(angle),-Cos(angle)), E1=(1,0,0), 
      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,0,1),
      TDL=(1,1) ;
 LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda ;      
