@@ -1,0 +1,107 @@
+ ***** CAIN2.35     Apr.23.2003 *****
+               Input File = stdin
+HEADER  'Back Scattering X-ray Source';
+ALLOCATE MP=200000000;
+SET  Rand=20781, photon=1, electron=2, positron=3, n=10000.00000000000000000000,  ! Set n to M/num_samples
+  mm=1D-3, micron=1D-6, nm=1D-9, mu0=4*Pi*1D-7,
+  an=1.25D9, ee=47D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.003, necut=5.0,
+  sigz=4.25D-12*Cvel, !electron pulse length
+  nzcut=5.0,
+  sigmax=30.000*micron, sigmay=30.000*micron, nxcut=5.0, nycut=5.0,
+  emitx=(1.5D-6)/(beta*gamma), emity=(1.5D-6)/(beta*gamma),
+  betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
+  laserwl=800.3727261893682*nm, pulseE=1.5,
+  sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmaxL*sigmaxL/laserwl,
+  sigt=0.1D-12*Cvel, !laser pulse length
+  ntcut=5.0,
+  powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar,
+  xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
+  eta=omegal*ee/Emass^2, lambda=4*eta,
+  angle=45*Deg,dex=00.000*micron,dey=00.000*micron,
+  delay=00.000D-12*Cvel, deviation=0*micron,
+  dx=00.000*micron,dy =00.000*micron, dcp=0;  ! dcp=CP-to-IP distance
+SET MsgLevel=1;
+ SET MsgLevel=     1 ; (revised)     
+  SET MsgLevel= 1.00000000D+00
+! BEAM  FILE='1';
+BEAM  RIGHT, KIND=electron, NP=n, AN=an, E0=ee,
+  TXYS=(0,0,0,0),  GCUTT=ntcut,
+  BETA=(betax,betay), EMIT=(emitx,emity), SIGT=sigz, SIGE=sigmaE, SPIN=(0,0,0) ;
+ +++ New Beam Defined: Right going Electron
+    Energy                              4.700D+07 eV
+    Number of real particles           1.2500D+09
+    Number of macro particles               10000
+    Weight of a macro-particle         1.2445D+05
+    Reference point (t,x,y,s) (m)       0.000D+00 0.000D+00 0.000D+00 0.000D+00
+    --- Transverse Distribution          Gaussian
+    Beta (x,y)                          5.518D-02 5.518D-02 m
+    Alpha (x,y)                          0.00D+00  0.00D+00
+    Emittance (x,y)                     1.631D-08 1.631D-08 rad.m
+    R.m.s. beam size (x,y)              3.000D-05 3.000D-05 m
+    Gaussian tail cut off                    3.50      3.50 sigma
+    Slope (x,y)                         0.000D+00 0.000D+00 rad
+    Crab angle (x,y)                    0.000D+00 0.000D+00 rad
+    Eta function (x,y)                  0.000D+00 0.000D+00 m
+    Eta prime (x,y)                     0.000D+00 0.000D+00
+    dAlpha/de (x,y)                     0.000D+00 0.000D+00
+    Beam roll in x-y plane              0.000D+00 rad
+    --- T distribution                   Gaussian
+    R.m.s.Bunch length and Gaussian cut 1.274D-03 m  5.00
+    --- E distribution                   Gaussian
+    Relat. energy spread and Gauss cut  3.000D-03      3.50
+    Relative coherent energy slope      0.000D+00 1/m
+    Spin (x,y,s)                          0.00000   0.00000   0.00000
+   --- Statistics of generated data ---
+ +++Right-going electron     10000 macro particles    1.245D+09 real
+ Average (t,x,y,s)            9.520D-06-3.840D-08-6.999D-07 0.000D+00 m
+ R.m.s.  (t,x,y,s)            1.289D-03 2.982D-05 2.972D-05 0.000D+00 m
+ Average (En,Px,Py,Ps)        4.700D+07-2.180D+02-6.259D+01 4.700D+07 eV
+ R.m.s.  (En,Px,Py,Ps)        1.400D+05 2.526D+04 2.534D+04 1.400D+05 eV
+ Spin    (|S|,Sx,Sy,Ss)         0.00000   0.00000   0.00000   0.00000
+LASER LEFT, WAVEL=laserwl, POWERD=powerd,
+     TXYS=(-dcp+delay,dx,dy,-dcp),
+     E3=(Sin(angle), 0, Cos(angle)), E1=(Cos(angle),0,-Sin(angle)),
+     RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,0,1),
+     TDL=(1,1) ;
+ +++ Laser parameter defined
+    Interact with Right going beam only
+    Wavelength                            0.80037 micron
+    Photon energy                        1.549081 eV
+    Peak power density                  1.273D+21 Watt/m**2
+    Maximum Xi parameter                  0.17261
+    Focus (t,x,y,s)           0.000D+00 0.000D+00 0.000D+00 0.000D+00 meter
+    Direction of e1 vector               0.707107  0.000000 -0.707107
+    Direction of e2 vector              -0.000000  1.000000  0.000000
+    Propagation direction (e3 vector)    0.707107  0.000000  0.707107
+Note: The following floating-point exceptions are signalling: IEEE_DENORMAL
+    Flush energy (num.integ. at z=)    -1.499D-04 0.000D+00 1.499D-04 m
+                                        8.011D-01 8.011D-01 8.011D-01 Joule
+    Flush energy (analytic)             8.000D-01 Joule
+    Stokes parameter                   (  0.00000  0.00000  1.00000)
+    Time profile of pulse              Gaussian
+    R.m.s. pulse length                    0.0300 mm
+    Longitudinal Gaussian tail cutoff       5.000 sigmas
+    Spatial profile of pulse           Gaussian
+    Rayleigh length in e1,e2 direction     6.2803    6.2803 mm
+    Transverse Gaussian tail cutoff         3.500 sigmas
+    Emittance dilution (x,y)              1.00000   1.00000 TDL
+    Rms beam size (x,y) at focus            20.00     20.00 micron
+LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda ;
+ +++ LASERQED +++
+    Interaction type                             Linear Compton      
+SET MsgLevel=0;
+FLAG OFF ECHO;
+ +++ Cputime so far:    0.710000 sec
+ Time=-3.26024298D-03
+ Time=-1.95614579D-03
+ Time=-6.52048596D-04
+ Time= 6.52048596D-04
+ Time= 1.95614579D-03
+ Time= 3.26024298D-03
+ --- Maximum transition probility of macro-particles
+      per time step in the previous PUSH ---
+          Laser Compton            4.2713D-03
+ ---- CPU time (seconds, # of calls) ----
+  Total           1.326        1  BMINI           0.005        1  BMSTAT          0.002        1
+  LSRFLUSH        0.703        1  DRIFT0          0.000        2  LSRQED          0.434      500
+  DRIFT1          0.090      500  WRBEAM          0.001        1
