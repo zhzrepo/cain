@@ -46,22 +46,22 @@ do
     rand=$(generate_random_odd)
 
     # Write the data to scatter.i file
-    cat <<EOL > scatter.i
+    cat <<EOL > scatter${SLURM_ARRAY_TASK_ID}.i
 HEADER  'Back Scattering X-ray Source';
 ALLOCATE MP=200000000;
 SET  Rand=${rand}, photon=1, electron=2, positron=3, n=${n},  ! Set n to M/num_samples
   mm=1D-3, micron=1D-6, nm=1D-9, mu0=4*Pi*1D-7,
   an=1.25D9, ee=47D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.003, necut=5.0,   
-  sigz=4.25D-12*Cvel, !electron pulse length
+  sigz=10D-12*Cvel, !electron pulse length
   nzcut=5.0, 
   sigmax=30.000*micron, sigmay=30.000*micron, nxcut=5.0, nycut=5.0,
   emitx=(1.5D-6)/(beta*gamma), emity=(1.5D-6)/(beta*gamma),
   betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
   laserwl=${laserwl}*nm, pulseE=1.5, 
-  sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmaxL*sigmaxL/laserwl, 
+  sigmaxL=10.000*micron, sigmayL=10.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmaxL*sigmaxL/laserwl, 
   sigt=0.1D-12*Cvel, !laser pulse length
   ntcut=5.0, 
-  powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
+  powerd=0.50908D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
   xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
   eta=omegal*ee/Emass^2, lambda=4*eta, 
   angle=180*Deg,dex=00.000*micron,dey=00.000*micron,
@@ -77,7 +77,7 @@ LASER LEFT, WAVEL=laserwl, POWERD=powerd,
      E3=(Sin(angle), 0, Cos(angle)), E1=(Cos(angle), 0, -Sin(angle)), 
      RAYLEIGH=(rlx,rly), SIGT=sigt, GCUTT = ntcut, STOKES=(0,0,1),
      TDL=(1,1) ;
-LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda ;      
+LASERQED  COMPTON, NPH=0, XIMAX=1.1*xi, LAMBDAMAX=1.1*lambda, PMAX=1 ;      
 SET MsgLevel=0;  FLAG OFF ECHO;
 SET  it=0;
 PRINT CPUTIME;
@@ -88,17 +88,17 @@ PUSH  Time=(-(ntcut*sigt+nzcut*sigz)/2-dcp+delay/2,(ntcut*sigt+nzcut*sigz)/2-dcp
      SET it=it+1;
 ENDPUSH;
 DRIFT T = 1.0,KIND = photon;
-WRITE BEAM,FILE='X_ray.txt',RIGHT,KIND = photon;
+WRITE BEAM,FILE='X_ray${SLURM_ARRAY_TASK_ID}.txt',RIGHT,KIND = photon;
 ! DRIFT T = 10.0,KIND = photon;
 ! WRITE BEAM,FILE='rand_315_10.txt',RIGHT,KIND = photon;
 STOP;
 EOL
 
     # Run CAIN program and redirect output to a temporary file
-    ./cain.exe < scatter.i > cain_output.log 2>&1
+    ./cain.exe < scatter${SLURM_ARRAY_TASK_ID}.i > cain_output${SLURM_ARRAY_TASK_ID}.log 2>&1
 
     # Append X_ray.txt contents (from the second line onward) to X_ray_Gaussian.txt
-    tail -n +2 X_ray.txt >> X_ray_Gaussian.txt
+    tail -n +2 X_ray${SLURM_ARRAY_TASK_ID}.txt >> X_ray_Gaussian_${SLURM_ARRAY_TASK_ID}.txt
 
     # Print progress every 100 iterations
     if (( (i + 1) % 100 == 0 )); then
@@ -111,4 +111,4 @@ end_time=$(date +%s)
 runtime=$((end_time - start_time))
 echo "Total runtime: $runtime seconds"
 
-echo "CAIN simulations completed and results appended to X_ray_Gaussian.txt"
+echo "CAIN simulations completed and results appended to X_ray_Gaussian${SLURM_ARRAY_TASK_ID}.txt"
