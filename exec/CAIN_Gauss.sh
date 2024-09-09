@@ -101,7 +101,7 @@ EOL
     ./cain.exe < scatter${SLURM_ARRAY_TASK_ID}.i > cain_output${SLURM_ARRAY_TASK_ID}.log 2>&1
 
     # Append X_ray.txt contents (from the second line onward) to X_ray_Gaussian.txt
-    tail -n +2 X_ray${SLURM_ARRAY_TASK_ID}.txt >> X_ray_Gaussian_${SLURM_ARRAY_TASK_ID}.txt
+    tail -n +2 X_ray${SLURM_ARRAY_TASK_ID}.txt >> Total_X_ray_Gaussian_${SLURM_ARRAY_TASK_ID}.txt
 
     # Print progress every 100 iterations
     if (( (i + 1) % progress_interval == 0 )); then
@@ -114,4 +114,4 @@ end_time=$(date +%s)
 runtime=$((end_time - start_time))
 echo "Total runtime: $runtime seconds"
 
-echo "CAIN simulations completed and results appended to X_ray_Gaussian${SLURM_ARRAY_TASK_ID}.txt"
+echo "CAIN simulations completed and results appended to Total_X_ray_Gaussian_${SLURM_ARRAY_TASK_ID}.txt"
