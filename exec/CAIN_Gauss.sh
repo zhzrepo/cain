@@ -37,6 +37,9 @@ done
 # Start timer
 start_time=$(date +%s)
 
+# 1/10 of num_samples
+progress_interval=$(( num_samples / 10 ))
+
 # Loop over each wavelength value and run CAIN
 for (( i=0; i<num_samples; i++ ))
 do
@@ -101,7 +104,7 @@ EOL
     tail -n +2 X_ray${SLURM_ARRAY_TASK_ID}.txt >> X_ray_Gaussian_${SLURM_ARRAY_TASK_ID}.txt
 
     # Print progress every 100 iterations
-    if (( (i + 1) % 100 == 0 )); then
+    if (( (i + 1) % progress_interval == 0 )); then
         echo "Completed $((i + 1)) out of $num_samples runs"
     fi
 done
