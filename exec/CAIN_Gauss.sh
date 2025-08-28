@@ -61,7 +61,7 @@ SET  Rand=${rand}, photon=1, electron=2, positron=3, n=${n},  ! Set n to M/num_s
   emitx=(1.5D-6)/(beta*gamma), emity=(1.5D-6)/(beta*gamma),
   betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
   laserwl=${laserwl}*nm, pulseE=1.5, 
-  sigmaxL=10.000*micron, sigmayL=10.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmaxL*sigmaxL/laserwl, 
+  sigmaxL=10.000*micron, sigmayL=10.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
   sigt=0.1D-12*Cvel, !laser pulse length
   ntcut=5.0, 
   powerd=0.50908D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
