@@ -2,17 +2,17 @@
  ALLOCATE MP=200000000;
  SET  Rand=335, photon=1, electron=2, positron=3, n=1D6,
    mm=1D-3, micron=1D-6, nm=1D-9, mu0=4*Pi*1D-7,
-   an=1.25D9, ee=47D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.003, necut=5.0,   
-   sigz=4.25D-12*Cvel, !electron pulse lenth
+   an=1.25D9, ee=192D6,  gamma=ee/Emass, beta=Sqrt(1-1/(gamma*gamma)), sigmaE=0.001, necut=5.0,   
+   sigz=10D-12*Cvel, !electron pulse lenth
    nzcut=5.0, 
    sigmax=30.000*micron, sigmay=30.000*micron, nxcut=5.0, nycut=5.0,
-   emitx=(1.5D-6)/(beta*gamma), emity=(1.5D-6)/(beta*gamma),
+   emitx=(1.0D-6)/(beta*gamma), emity=(1.0D-6)/(beta*gamma),
    betax=sigmax*sigmax/emitx, betay=sigmay*sigmay/emity, alphax=0.0, alphay=0.0,
    laserwl=800*nm, pulseE=1.5, 
-   sigmaxL=20.000*micron, sigmayL=20.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
-   sigt=0.1D-12*Cvel, !laser pulse length
+   sigmaxL=10.000*micron, sigmayL=10.000*micron, rlx=4*Pi*sigmaxL*sigmaxL/laserwl, rly=4*Pi*sigmayL*sigmayL/laserwl, 
+   sigt=100D-12*Cvel, !laser pulse length
    ntcut=5.0, 
-   powerd=0.12727D22, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
+   powerd=0.12727D22 * 3 / 20 / 50, lambar=laserwl/(2*Pi), omegal=Hbarc/lambar, 
    xisq=powerd*mu0*Cvel*(lambar/Emass)^2, xi=Sqrt(xisq),
    eta=omegal*ee/Emass^2, lambda=4*eta, 
    angle=0*Deg,dex=00.000*micron,dey=00.000*micron,
